@@ -7,65 +7,140 @@
 <meta name="description" content="TAKER SMS — استقبل أكواد التحقق (OTP) أونلاين بأرقام وهمية بدون شريحة. فيسبوك، واتساب، تليجرام، تيك توك، إنستغرام، جيميل، سناب شات، جوجل. كل كود ناجح تكسب منه $0.03.">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  :root{--bg:#0b1220;--card:#111c33;--card2:#0e1830;--line:#1e2c4d;--txt:#eef2fb;--mut:#9fb0d0;--acc:#2f7bff;--acc2:#00c389;--gold:#ffc233}
-  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7}
+  :root{
+    --bg:#0a0f1e; --bg2:#0d1428; --card:#101a30; --card2:#0e1830;
+    --line:#1f2c4a; --line2:#27375e;
+    --txt:#eef2fb; --mut:#a5b4d0; --mut2:#7e8fb2;
+    --acc:#2f7bff; --acc-soft:rgba(47,123,255,.14); --acc2:#00c389; --acc2-soft:rgba(0,195,137,.13);
+    --gold:#ffc233; --gold-soft:rgba(255,194,51,.12);
+    --r:16px; --r-sm:12px;
+    --shadow:0 10px 30px rgba(2,6,20,.45);
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.7;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:960px;margin:0 auto;padding:0 18px}
-  header{position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:10}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
-  .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+  .wrap{max-width:1024px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(10,15,30,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:.4px}
+  .logo .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#2f7bff,#00c389);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;color:#fff;box-shadow:0 4px 14px rgba(47,123,255,.4)}
   .logo b{color:var(--acc)}
-  .nav a.btn{margin-inline-start:8px}
-  .btn{display:inline-block;background:var(--acc);color:#fff;font-weight:700;padding:11px 22px;border-radius:12px;border:0;cursor:pointer}
-  .btn.ghost{background:transparent;border:1px solid var(--acc);color:#cfe0ff}
-  .btn.green{background:var(--acc2)}
-  .btn.small{padding:8px 14px;font-size:14px;border-radius:10px}
-  .hero{text-align:center;padding:56px 0 34px}
-  .hero h1{font-size:34px;line-height:1.35;margin-bottom:12px}
-  .hero h1 span{color:var(--acc)}
-  .hero p{color:var(--mut);font-size:17px;max-width:640px;margin:0 auto 22px}
+  .links{display:flex;gap:4px}
+  .links a{padding:8px 12px;border-radius:9px;color:var(--mut);font-size:14.5px;font-weight:600;transition:.15s}
+  .links a:hover{color:var(--txt);background:rgba(255,255,255,.05)}
+  .nav .actions{display:flex;gap:8px;align-items:center}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#fff;font-weight:700;font-size:15.5px;padding:13px 26px;border-radius:13px;border:0;cursor:pointer;transition:.15s;box-shadow:0 6px 18px rgba(47,123,255,.35)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(47,123,255,.45)}
+  .btn.green{background:var(--acc2);box-shadow:0 6px 18px rgba(0,195,137,.3)}
+  .btn.green:hover{box-shadow:0 10px 24px rgba(0,195,137,.4)}
+  .btn.ghost{background:transparent;border:1px solid var(--line2);color:#cfe0ff;box-shadow:none}
+  .btn.ghost:hover{border-color:var(--acc);color:#fff}
+  .btn.small{padding:9px 16px;font-size:14px;border-radius:10px;box-shadow:none}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;text-align:center;padding:72px 0 44px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-140px -20% auto;height:420px;background:radial-gradient(ellipse 60% 60% at 50% 0%,rgba(47,123,255,.22),transparent 70%);pointer-events:none}
+  .hero>*{position:relative}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:var(--acc-soft);border:1px solid rgba(47,123,255,.35);color:#9cc2ff;font-size:13.5px;font-weight:700;padding:7px 16px;border-radius:999px;margin-bottom:20px}
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--acc2)}
+  .hero h1{font-size:40px;line-height:1.3;font-weight:800;margin-bottom:14px;letter-spacing:-.3px}
+  .hero h1 .grad{background:linear-gradient(90deg,#5b9bff,#00c389);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--mut);font-size:17.5px;max-width:660px;margin:0 auto 26px}
+  .hero p b{color:#fff}
   .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 8px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center}
-  .stat .n{font-size:24px;font-weight:800;color:var(--gold)}
-  .stat .t{font-size:13px;color:var(--mut)}
-  section{padding:34px 0}
-  h2{text-align:center;font-size:24px;margin-bottom:8px}
-  .sub{text-align:center;color:var(--mut);margin-bottom:22px}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .step .k{width:38px;height:38px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-  .step h3{font-size:17px;margin-bottom:6px}
-  .step p{color:var(--mut);font-size:14px}
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:38px 0 6px}
+  .fact{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:20px 12px;text-align:center;box-shadow:var(--shadow)}
+  .fact .n{font-size:27px;font-weight:800;color:var(--gold);line-height:1.2}
+  .fact .t{font-size:13.5px;color:var(--mut);margin-top:4px}
+
+  /* ---------- Sections ---------- */
+  section{padding:48px 0}
+  .eyebrow{display:block;text-align:center;color:var(--acc2);font-size:13px;font-weight:800;letter-spacing:1px;margin-bottom:8px}
+  h2{font-size:27px;font-weight:800;text-align:center;margin-bottom:8px;letter-spacing:-.3px}
+  .sub{text-align:center;color:var(--mut);font-size:15.5px;margin-bottom:28px;max-width:600px;margin-inline:auto}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:step}
+  .step{position:relative;background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;box-shadow:var(--shadow)}
+  .step .k{width:44px;height:44px;border-radius:13px;background:var(--acc-soft);border:1px solid rgba(47,123,255,.35);color:#7db1ff;font-size:19px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .step:nth-child(2) .k{background:var(--acc2-soft);border-color:rgba(0,195,137,.35);color:#4be3b2}
+  .step:nth-child(3) .k{background:var(--gold-soft);border-color:rgba(255,194,51,.35);color:var(--gold)}
+  .step h3{font-size:17.5px;margin-bottom:6px}
+  .step p{color:var(--mut);font-size:14.5px}
+
+  /* Services */
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-  .svc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center}
-  .svc .ic{font-size:26px;margin-bottom:6px}
-  .svc h3{font-size:16px}
+  .svc{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:22px 12px;text-align:center;transition:.15s;box-shadow:var(--shadow)}
+  .svc:hover{transform:translateY(-3px);border-color:var(--line2)}
+  .svc .ic{width:52px;height:52px;border-radius:15px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#fff}
+  .svc h3{font-size:16px;margin-bottom:3px}
   .svc p{color:var(--mut);font-size:13px}
-  .earn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
-  .card .n{font-size:22px;font-weight:800;color:var(--acc2)}
-  .card h3{font-size:16px;margin:6px 0}
+  .ic-wa{background:#25d366}.ic-fb{background:#1877f2}.ic-tg{background:#229ed9}.ic-gm{background:#ea4335}
+  .ic-sc{background:#f7c600;color:#1a1a1a}.ic-tt{background:#111;color:#fff;border:1px solid #333}
+  .ic-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}.ic-gg{background:#4285f4}
+
+  /* Earn */
+  .earn{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:26px 20px;text-align:center;box-shadow:var(--shadow)}
+  .card .n{font-size:26px;font-weight:800;color:var(--acc2);line-height:1.2}
+  .card h3{font-size:16.5px;margin:8px 0 4px}
   .card p{color:var(--mut);font-size:14px}
-  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
-  .faq summary{cursor:pointer;font-weight:700}
-  .faq p{color:var(--mut);font-size:14px;margin-top:8px}
-  .final{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:28px;text-align:center}
-  footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--mut);font-size:13px;text-align:center}
+  .payouts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .payouts span{background:var(--bg2);border:1px solid var(--line2);color:#dbe6ff;font-weight:700;font-size:14px;padding:9px 18px;border-radius:999px}
+
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:16px 20px;margin-bottom:10px;transition:.15s}
+  .faq details[open]{border-color:var(--line2)}
+  .faq summary{cursor:pointer;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;font-weight:400;color:var(--acc);flex-shrink:0}
+  .faq details[open ] summary::after{content:"–"}
+  .faq p{color:var(--mut);font-size:14.5px;margin-top:10px}
+
+  /* Final CTA */
+  .final{background:linear-gradient(135deg,rgba(47,123,255,.22),rgba(0,195,137,.16));border:1px solid rgba(47,123,255,.35);border-radius:20px;padding:40px 24px;text-align:center;box-shadow:var(--shadow)}
+  .final h2{margin-bottom:6px}
+  .final .sub{margin-bottom:24px}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 34px;color:var(--mut2);font-size:13.5px;text-align:center}
+  footer .flogo{font-size:17px;font-weight:800;color:var(--txt);margin-bottom:6px}
+  footer .flogo b{color:var(--acc)}
   footer a{color:#cfe0ff}
-  @media(max-width:640px){
-    .hero h1{font-size:26px}
-    .stats{grid-template-columns:repeat(2,1fr)}
+  footer a:hover{color:#fff}
+  footer p{margin-top:4px}
+
+  @media(max-width:760px){
+    .links{display:none}
+    .hero{padding:52px 0 36px}
+    .hero h1{font-size:29px}
+    .hero p{font-size:16px}
+    .facts{grid-template-columns:repeat(2,1fr)}
     .steps,.earn{grid-template-columns:1fr}
     .grid{grid-template-columns:repeat(2,1fr)}
+    section{padding:36px 0}
+    h2{font-size:23px}
+    .btn{width:100%}
+    .cta .btn{flex:1 1 100%}
+    .nav .btn.small{padding:8px 12px;font-size:13px}
   }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <div class="logo">TAKER <b>SMS</b></div>
-    <div>
+    <a class="logo" href="#"><span class="mark">T</span>TAKER <b>SMS</b></a>
+    <nav class="links">
+      <a href="#how">كيف يعمل؟</a>
+      <a href="#services">الخدمات</a>
+      <a href="#earn">الأرباح</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+    </nav>
+    <div class="actions">
       <a class="btn small ghost" href="https://t.me/Taker_OTP_BOT" target="_blank" rel="noopener">بوت تليجرام</a>
       <a class="btn small" href="https://takersms.eu.cc" target="_blank" rel="noopener">افتح اللوحة</a>
     </div>
@@ -74,23 +149,25 @@
 
 <main class="wrap">
   <div class="hero">
-    <h1>استقبل أكواد التحقق <span>أونلاين</span><br>بأرقام وهمية — بدون شريحة</h1>
-    <p>احصل على رقم وهمي، استخدمه في التسجيل، واستقبل كود التحقق (OTP) في لوحتك فوراً. وكل كود ناجح تكسب منه <b style="color:#fff">$0.03</b>.</p>
+    <span class="pill"><span class="dot"></span>استقبال أكواد التحقق أونلاين — بدون شريحة</span>
+    <h1>استقبل أكواد التحقق <span class="grad">أونلاين</span><br>بأرقام وهمية — بدون شريحة</h1>
+    <p>احصل على رقم وهمي، استخدمه في التسجيل، واستقبل كود التحقق (OTP) في لوحتك فوراً. وكل كود ناجح تكسب منه <b>$0.03</b>.</p>
     <div class="cta">
       <a class="btn" href="https://takersms.eu.cc" target="_blank" rel="noopener">ابدأ الآن — افتح اللوحة</a>
       <a class="btn green" href="https://t.me/Taker_OTP_BOT" target="_blank" rel="noopener">تليجرام: @Taker_OTP_BOT</a>
     </div>
-    <div class="stats">
-      <div class="stat"><div class="n">$0.03</div><div class="t">تكسبه لكل كود ناجح</div></div>
-      <div class="stat"><div class="n">$1</div><div class="t">أقل مبلغ للسحب</div></div>
-      <div class="stat"><div class="n">$500</div><div class="t">أقصى مبلغ للسحب</div></div>
-      <div class="stat"><div class="n">24h</div><div class="t">مراجعة السحب خلال</div></div>
+    <div class="facts">
+      <div class="fact"><div class="n">$0.03</div><div class="t">تكسبه لكل كود ناجح</div></div>
+      <div class="fact"><div class="n">$1</div><div class="t">أقل مبلغ للسحب</div></div>
+      <div class="fact"><div class="n">$500</div><div class="t">أقصى مبلغ للسحب</div></div>
+      <div class="fact"><div class="n">24h</div><div class="t">مراجعة السحب خلال</div></div>
     </div>
   </div>
 
-  <section>
-    <h2>كيف يعمل؟</h2>
-    <p class="sub">ثلاث خطوات بسيطة لاستقبال كود التحقق.</p>
+  <section id="how">
+    <span class="eyebrow">كيف يعمل؟</span>
+    <h2>ثلاث خطوات بسيطة لاستقبال كود التحقق</h2>
+    <p class="sub">من التسجيل إلى استقبال أول كود في أقل من دقيقة.</p>
     <div class="steps">
       <div class="step"><div class="k">1</div><h3>أنشئ حساباً</h3><p>سجّل مجاناً في أقل من دقيقة. لا تحتاج شريحة أو جهاز إضافي.</p></div>
       <div class="step"><div class="k">2</div><h3>خذ رقماً وهمياً</h3><p>اختر رقماً من لوحة التحكم واستخدمه حيث يطلب منك التطبيق رقم هاتف.</p></div>
@@ -98,34 +175,42 @@
     </div>
   </section>
 
-  <section>
-    <h2>الخدمات المدعومة</h2>
-    <p class="sub">استقبل أكواد التحقق للتطبيقات التي تستخدمها كل يوم.</p>
+  <section id="services">
+    <span class="eyebrow">الخدمات المدعومة</span>
+    <h2>استقبل أكواد التطبيقات التي تستخدمها كل يوم</h2>
+    <p class="sub">أرقام وهمية جاهزة لأشهر خدمات التحقق.</p>
     <div class="grid">
-      <div class="svc"><div class="ic">💬</div><h3>WhatsApp</h3><p>أكواد تحقق واتساب</p></div>
-      <div class="svc"><div class="ic">👍</div><h3>Facebook</h3><p>أكواد تسجيل الدخول والتسجيل</p></div>
-      <div class="svc"><div class="ic">✈️</div><h3>Telegram</h3><p>أكواد تحقق تليجرام</p></div>
-      <div class="svc"><div class="ic">✉️</div><h3>Gmail</h3><p>أكواد جيميل وجوجل</p></div>
-      <div class="svc"><div class="ic">👻</div><h3>Snapchat</h3><p>أكواد تحقق سناب شات</p></div>
-      <div class="svc"><div class="ic">🎵</div><h3>TikTok</h3><p>أكواد تسجيل ودخول تيك توك</p></div>
-      <div class="svc"><div class="ic">📸</div><h3>Instagram</h3><p>أكواد تحقق إنستغرام</p></div>
-      <div class="svc"><div class="ic">🔍</div><h3>Google</h3><p>أكواد تحقق حساب جوجل</p></div>
+      <div class="svc"><div class="ic ic-wa">W</div><h3>WhatsApp</h3><p>أكواد تحقق واتساب</p></div>
+      <div class="svc"><div class="ic ic-fb">f</div><h3>Facebook</h3><p>أكواد تسجيل الدخول والتسجيل</p></div>
+      <div class="svc"><div class="ic ic-tg">T</div><h3>Telegram</h3><p>أكواد تحقق تليجرام</p></div>
+      <div class="svc"><div class="ic ic-gm">G</div><h3>Gmail</h3><p>أكواد جيميل وجوجل</p></div>
+      <div class="svc"><div class="ic ic-sc">S</div><h3>Snapchat</h3><p>أكواد تحقق سناب شات</p></div>
+      <div class="svc"><div class="ic ic-tt">♪</div><h3>TikTok</h3><p>أكواد تسجيل ودخول تيك توك</p></div>
+      <div class="svc"><div class="ic ic-ig">I</div><h3>Instagram</h3><p>أكواد تحقق إنستغرام</p></div>
+      <div class="svc"><div class="ic ic-gg">G</div><h3>Google</h3><p>أكواد تحقق حساب جوجل</p></div>
     </div>
   </section>
 
-  <section>
-    <h2>اكسب واسحب</h2>
-    <p class="sub">كل كود ناجح تستقبله يضيف $0.03 لرصيدك، واسحب أرباحك بسهولة.</p>
+  <section id="earn">
+    <span class="eyebrow">اكسب واسحب</span>
+    <h2>كل كود ناجح يضيف لرصيدك — واسحب أرباحك بسهولة</h2>
+    <p class="sub">أرباحك تتراكم مع كل كود، وتسحبها بالطريقة التي تناسبك.</p>
     <div class="earn">
       <div class="card"><div class="n">$0.03</div><h3>لكل كود</h3><p>كل كود OTP ناجح يضيف $0.03 إلى رصيدك.</p></div>
-      <div class="card"><div class="n">💳</div><h3>Binance Pay و PayPal و USDT</h3><p>اسحب عبر Binance Pay أو PayPal أو USDT (TRC20).</p></div>
-      <div class="card"><div class="n">⏱️</div><h3>مراجعة سريعة — خلال 24 ساعة</h3><p>السحب من $1 كحد أدنى إلى $500 كحد أقصى، ويُراجع خلال 24 ساعة.</p></div>
+      <div class="card"><div class="n">$1 – $500</div><h3>حدود السحب</h3><p>اسحب من $1 كحد أدنى إلى $500 كحد أقصى.</p></div>
+      <div class="card"><div class="n">24h</div><h3>مراجعة سريعة</h3><p>تُراجع عمليات السحب خلال 24 ساعة.</p></div>
+    </div>
+    <div class="payouts">
+      <span>Binance Pay</span>
+      <span>PayPal</span>
+      <span>USDT (TRC20)</span>
     </div>
   </section>
 
-  <section class="faq">
-    <h2>الأسئلة الشائعة</h2>
-    <p class="sub">كل شيء عن استقبال الرسائل أونلاين مع TAKER SMS.</p>
+  <section id="faq" class="faq">
+    <span class="eyebrow">الأسئلة الشائعة</span>
+    <h2>كل شيء عن استقبال الرسائل أونلاين مع TAKER SMS</h2>
+    <p class="sub">إجابات سريعة عن أكثر الأسئلة شيوعاً.</p>
     <details><summary>ما هو TAKER SMS؟</summary><p>TAKER SMS منصة لاستقبال أكواد التحقق أونلاين بأرقام وهمية بدون شريحة.</p></details>
     <details><summary>كيف أستقبل كود SMS؟</summary><p>سجّل، خذ رقماً وهمياً من لوحة التحكم، أدخله في التطبيق أو الموقع الذي تسجّل فيه، وسيظهر كودك في لوحتك.</p></details>
     <details><summary>كم أكسب لكل كود؟</summary><p>تكسب $0.03 لكل كود OTP ناجح تستقبله.</p></details>
@@ -147,10 +232,11 @@
 
 <footer>
   <div class="wrap">
-    <p>TAKER SMS — استقبال أكواد التحقق أونلاين بأرقام وهمية.</p>
+    <div class="flogo">TAKER <b>SMS</b></div>
+    <p>استقبال أكواد التحقق أونلاين بأرقام وهمية.</p>
     <p><a href="https://takersms.eu.cc" target="_blank" rel="noopener">takersms.eu.cc</a> &nbsp;•&nbsp; <a href="https://t.me/Taker_OTP_BOT" target="_blank" rel="noopener">t.me/Taker_OTP_BOT</a></p>
   </div>
 </footer>
 </body>
 </html>
-<!-- taker-sms v1.1 -->
+<!-- taker-sms v2.0 -->
